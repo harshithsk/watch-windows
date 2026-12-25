@@ -134,16 +134,32 @@ export default function App() {
       }
     };
 
-    ws.onerror = () => {
+    ws.onerror = (event) => {
+      const detail =
+        typeof (event as { message?: string })?.message === 'string' &&
+        (event as { message?: string }).message
+          ? ` (${(event as { message?: string }).message})`
+          : '';
       setErrorMsg(
-        'Connection failed. Verify the IP, port, token, same Wi-Fi network, and Windows Firewall rule.'
+        `Connection failed${detail}. Verify the IP, port, token, same Wi-Fi network, and Windows Firewall rule.`
       );
       setConnState('error');
     };
 
-    ws.onclose = () => {
+    ws.onclose = (event) => {
       wsRef.current = null;
-      setConnState((prev) => (prev === 'error' ? 'error' : 'disconnected'));
+      setConnState((prev) => {
+        if (prev === 'error') {
+          return 'error';
+        }
+        if (event.code !== 1000 && event.code !== 1005) {
+          setErrorMsg(
+            `Disconnected (code ${event.code}${event.reason ? `: ${event.reason}` : ''}).`
+          );
+          return 'error';
+        }
+        return 'disconnected';
+      });
     };
   }, [disconnect, host, port, token]);
 

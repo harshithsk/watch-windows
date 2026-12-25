@@ -6,8 +6,17 @@
     "orientation": "default",
     "userInterfaceStyle": "dark",
     "android": {
-      "package": "com.example.lanscreenmirror",
-      "usesCleartextTraffic": true
-    }
+      "package": "com.example.lanscreenmirror"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
   }
 }
