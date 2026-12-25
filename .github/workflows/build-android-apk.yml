@@ -41,13 +41,13 @@ jobs:
       - name: Generate Android native project (Expo Prebuild)
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Build Debug APK
+      - name: Build Standalone APK (embedded JS bundle)
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: lan-screen-mirror-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: lan-screen-mirror-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
