@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "LAN Screen Mirror",
+    "slug": "lan-screen-mirror",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.example.lanscreenmirror",
+      "usesCleartextTraffic": true
+    }
+  }
+}
